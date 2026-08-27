@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="336.0" prefWidth="420.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ni.edu.ni.registropaciente.Controllers.LoginController">
+   <children>
+      <Label text="Login">
+         <font>
+            <Font name="Bell MT Bold" size="16.0" />
+         </font></Label>
+      <HBox prefHeight="48.0" prefWidth="600.0">
+         <children>
+            <Label alignment="CENTER" contentDisplay="TOP" text="Usuario">
+               <HBox.margin>
+                  <Insets right="30.0" />
+               </HBox.margin></Label>
+            <TextField fx:id="txtUsername" prefHeight="26.0" prefWidth="303.0" promptText="Admin">
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin></TextField>
+         </children>
+         <padding>
+            <Insets left="20.0" />
+         </padding>
+         <VBox.margin>
+            <Insets top="15.0" />
+         </VBox.margin>
+      </HBox>
+      <HBox layoutX="10.0" layoutY="82.0" prefHeight="17.0" prefWidth="420.0">
+         <children>
+            <Label alignment="CENTER" contentDisplay="TOP" text="Contraseña">
+               <HBox.margin>
+                  <Insets right="15.0" />
+               </HBox.margin>
+            </Label>
+            <PasswordField fx:id="txtPassword" prefHeight="26.0" prefWidth="299.0" promptText="javafx" />
+         </children>
+         <padding>
+            <Insets left="20.0" />
+         </padding>
+      </HBox>
+      <Label fx:id="lblMessage" alignment="CENTER">
+         <VBox.margin>
+            <Insets top="5.0" />
+         </VBox.margin>
+      </Label>
+      <HBox alignment="CENTER" prefHeight="47.0" prefWidth="420.0" spacing="15.0">
+         <children>
+            <ImageView fx:id="imgvLock" fitHeight="56.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrPQEVu80iSJmSz_Q8EgD9Yp-OqOygUYjC_JH4w0AizdJ9qrphdDWXLJw&amp;s=10" />
+               </image>
+            </ImageView>
+            <Button fx:id="btnLogin" mnemonicParsing="false" onAction="#OnloginClick" text="Ingresar" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets top="15.0" />
+   </padding>
+   <opaqueInsets>
+      <Insets />
+   </opaqueInsets>
+</VBox>

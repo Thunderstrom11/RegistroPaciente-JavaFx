@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ni.edu.ni.registropaciente.Controllers.PatientController">
+   <children>
+      <VBox alignment="TOP_CENTER" prefHeight="442.0" prefWidth="450.0" spacing="10.0" style="-fx-background-color: grey;">
+          <padding>
+              <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+          </padding>
+          <Label alignment="CENTER" text="Nombres" textFill="WHITE">
+              <font>
+                  <Font size="15.0" />
+              </font>
+          </Label>
+          <TextField fx:id="txtNames" promptText="John Alejandro" />
+          <Label text="Apellidos" textFill="WHITE">
+              <font>
+                  <Font size="16.0" />
+              </font>
+          </Label>
+          <TextField fx:id="txtSurnames" promptText="Lopez Alcantara" />
+         <HBox alignment="CENTER" prefHeight="43.0" prefWidth="330.0" spacing="20.0">
+            <children>
+                <Label text="Fecha Nacimiento" textFill="WHITE">
+                  <font>
+                     <Font size="14.0" />
+                  </font>
+               </Label>
+               <DatePicker fx:id="dpBirthDate" />
+            </children>
+         </HBox>
+         <VBox prefHeight="68.0" prefWidth="211.0" spacing="4.0">
+            <children>
+               <Label text="Sexo" textFill="WHITE">
+                  <font>
+                     <Font size="16.0" />
+                  </font>
+               </Label>
+               <RadioButton fx:id="rdbtnMale" mnemonicParsing="false" selected="true" text="Masculino" textFill="#090c9c">
+                  <toggleGroup>
+                     <ToggleGroup fx:id="gender" />
+                  </toggleGroup>
+               </RadioButton>
+               <RadioButton fx:id="rdbtnFemale" mnemonicParsing="false" text="Femenino" textFill="#9c097e" toggleGroup="$gender" />
+            </children>
+            <padding>
+               <Insets left="15.0" />
+            </padding>
+         </VBox>
+         <CheckBox fx:id="chbItsIntern" mnemonicParsing="false" text="Internado Anteriormente ?" textFill="#75e1ff" />
+         <HBox alignment="CENTER" prefHeight="41.0" prefWidth="330.0" spacing="20.0">
+            <children>
+                <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#agregarOnClick" prefHeight="28.0" prefWidth="60.0" text="Agregar" />
+               <Button fx:id="btnShowList" mnemonicParsing="false" onAction="#onShowPopupClick" prefHeight="29.0" prefWidth="69.0" text="Ver Lista" />
+            </children>
+         </HBox>
+          <Label fx:id="lblCount" text="Registros guardados: 0" textFill="WHITE" wrapText="true" />
+         <Label fx:id="lblMessage" />
+      </VBox>
+      <VBox fx:id="boxPopUp" alignment="CENTER" onMouseClicked="#onClosePopupClick" prefHeight="200.0" prefWidth="100.0" visible="false">
+         <children>
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #75e1ff;">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <children>
+                  <Label text="Pacientes Registrados" textAlignment="CENTER">
+                     <font>
+                        <Font name="System Bold Italic" size="16.0" />
+                     </font>
+                  </Label>
+                  <TableView fx:id="tbvPatients" prefHeight="200.0" prefWidth="200.0">
+                    <columns>
+                      <TableColumn fx:id="colName" prefWidth="75.0" text="Nombre" />
+                      <TableColumn fx:id="colSurname" prefWidth="75.0" text="Apellidos" />
+                        <TableColumn fx:id="colBirthDate" prefWidth="75.0" text="Fecha Nacimiento" />
+                        <TableColumn fx:id="colGender" prefWidth="75.0" text="Sexo" />
+                        <TableColumn fx:id="colIntern" prefWidth="75.0" text="Internado" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</StackPane>

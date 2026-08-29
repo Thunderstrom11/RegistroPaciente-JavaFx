@@ -35,7 +35,7 @@ public class PatientController {
     @FXML
     private VBox boxPopUp;
     @FXML
-    private TableView<Patient> tblPatients;
+    private TableView<Patient> tbvPatients;
     @FXML
     private TableColumn<Patient, String> colName;
     @FXML
@@ -127,8 +127,8 @@ public class PatientController {
     }
 
     private void llenarLista() {
-        tblPatients.getItems().clear();
-        tblPatients.getItems().addAll(patients.obtenerRegistro());
+        tbvPatients.getItems().clear();
+        tbvPatients.getItems().addAll(patients.obtenerRegistro());
     }
 
 

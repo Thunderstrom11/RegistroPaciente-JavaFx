@@ -18,7 +18,7 @@ import java.io.IOException;
 
 public class LoginController {
 
-    private final LoginDAO users  = new LoginDAO();
+    private final LoginDAO users = new LoginDAO();
 
     @FXML
     private TextField txtUsername;
@@ -35,40 +35,42 @@ public class LoginController {
     private static final int MAX_INTENTOS = 3;
 
     @FXML
-    private void OnloginClick(){
+    private void OnloginClick() {
 
-
-        if (users.login(txtUsername.getText(), txtPassword.getText())) {
-            intentos = 0;
-            lblMessage.setText("Acceso permitido");
-            imgvLock.setImage(new Image("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtSlvOkh_W1HU30dns9P8p9RipKfYeV-CgU8GT43b9sg&s=10", true));
-            btnLogin.setDisable(true);
-            PauseTransition wait = new PauseTransition(Duration.seconds(3));
-            wait.setOnFinished(e -> {
-                try {
-                    openPatientApp();
-                    closeLogin();
-                } catch (Exception ex) {
-                    mostrarAlerta(ex.getMessage());
-                    mostrarAlerta("No se pudo Iniciar Secion");
+        try {
+            if (users.login(txtUsername.getText(), txtPassword.getText())) {
+                intentos = 0;
+                lblMessage.setText("Acceso permitido");
+                imgvLock.setImage(new Image("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtSlvOkh_W1HU30dns9P8p9RipKfYeV-CgU8GT43b9sg&s=10", true));
+                btnLogin.setDisable(true);
+                PauseTransition wait = new PauseTransition(Duration.seconds(3));
+                wait.setOnFinished(e -> {
+                    try {
+                        openPatientApp();
+                        closeLogin();
+                    } catch (Exception ex) {
+                        mostrarAlerta(ex.getMessage());
+                        mostrarAlerta("No se pudo Iniciar Secion");
+                    }
+                });
+                wait.play();
+            } else {
+                intentos++;
+                if (intentos >= 3) {
+                    mostrarAlerta("Se agotaron los 3 intentos.");
+                    btnLogin.setDisable(true);
+                    txtUsername.setDisable(true);
+                    txtPassword.setDisable(true);
+                } else {
+                    mostrarAlerta("Usuario o contraseña incorrectos.");
                 }
-            });
-            wait.play();
             }
-        else {
-        intentos++;
-        int restantes = MAX_INTENTOS - intentos;
-
-        if (intentos >= MAX_INTENTOS) {
-            mostrarAlerta("Se agotaron los 3 intentos. Acceso bloqueado.");
-            btnLogin.setDisable(true);
-            txtUsername.setDisable(true);
-            txtPassword.setDisable(true);
-        } else {
-            mostrarAlerta("Usuario o contraseña incorrectos. Te quedan " + restantes + " intento(s).");
-        }
+        }catch(IllegalArgumentException e){
+            mostrarAlerta(e.getMessage());
+        }catch(Exception e){
+            mostrarAlerta("No se pudo iniciar sesión.");
     }
-    }
+}
 
     private void openPatientApp() throws Exception {
         FXMLLoader fxmlLoader = new FXMLLoader(
